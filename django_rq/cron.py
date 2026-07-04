@@ -129,20 +129,36 @@ class DjangoCronScheduler(CronScheduler):
                 del self.__dict__['connection_index']
 
         # Now call parent register method
-        return super().register(
-            func=func,
-            queue_name=queue_name,
-            args=args,
-            kwargs=kwargs,
-            interval=interval,
-            cron=cron,
-            job_timeout=job_timeout,
-            result_ttl=result_ttl,
-            ttl=ttl,
-            failure_ttl=failure_ttl,
-            meta=meta,
-            webhooks=webhooks,
-        )
+        try:
+            return super().register(
+                func=func,
+                queue_name=queue_name,
+                args=args,
+                kwargs=kwargs,
+                interval=interval,
+                cron=cron,
+                job_timeout=job_timeout,
+                result_ttl=result_ttl,
+                ttl=ttl,
+                failure_ttl=failure_ttl,
+                meta=meta,
+                webhooks=webhooks,
+            )
+        except TypeError:
+            # `webhooks` only added in rq 2.10
+            return super().register(
+                func=func,
+                queue_name=queue_name,
+                args=args,
+                kwargs=kwargs,
+                interval=interval,
+                cron=cron,
+                job_timeout=job_timeout,
+                result_ttl=result_ttl,
+                ttl=ttl,
+                failure_ttl=failure_ttl,
+                meta=meta,
+            )
 
     @cached_property
     def connection_index(self) -> int:
