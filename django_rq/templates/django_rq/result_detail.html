@@ -19,6 +19,15 @@
 {% endblock %}
 
 {% block breadcrumbs %}
+    {% if django_version_61_and_up %}
+    <ol class="breadcrumbs">
+        <li><a href="{% url 'admin:index' %}">Home</a></li>
+        <li><a href="{% rq_url 'home' %}">Django RQ</a></li>
+        <li><a href="{% rq_url 'queue_details' queue_index %}">{{ queue.name }}</a></li>
+        <li><a href="{% rq_url 'job_detail' queue_index job.id %}">{{ job.id }}</a></li>
+        <li aria-current="page">{{ result.id }}</li>
+    </ol>
+    {% else %}
     <div class="breadcrumbs">
         <a href="{% url 'admin:index' %}">Home</a> &rsaquo;
         <a href="{% rq_url 'home' %}">Django RQ</a> &rsaquo;
@@ -26,6 +35,7 @@
         <a href="{% rq_url 'job_detail' queue_index job.id %}">{{ job.id }}</a> &rsaquo;
         <a href="{% rq_url 'result_detail' queue_index job.id result.id %}">{{ result.id }}</a>
     </div>
+    {% endif %}
 {% endblock %}
 
 {% block content_title %}<h2>Result {{ result.id }}</h2>{% endblock %}

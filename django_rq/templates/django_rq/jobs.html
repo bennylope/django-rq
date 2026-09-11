@@ -26,11 +26,19 @@
 
 
 {% block breadcrumbs %}
+    {% if django_version_61_and_up %}
+    <ol class="breadcrumbs">
+        <li><a href="{% url 'admin:index' %}">Home</a></li>
+        <li><a href="{% rq_url 'home' %}">Django RQ</a></li>
+        <li><a href="{% rq_url 'queue_details' queue_index %}">{{ queue.name }}</a></li>
+    </ol>
+    {% else %}
     <div class="breadcrumbs">
         <a href="{% url 'admin:index' %}">Home</a> &rsaquo;
         <a href="{% rq_url 'home' %}">Django RQ</a> &rsaquo;
         <a href="{% rq_url 'queue_details' queue_index %}">{{ queue.name }}</a>
     </div>
+    {% endif %}
 {% endblock %}
 
 {% block content_title %}{% endblock %}

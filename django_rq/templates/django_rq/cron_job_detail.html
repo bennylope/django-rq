@@ -11,12 +11,21 @@
 {% endblock %}
 
 {% block breadcrumbs %}
+    {% if django_version_61_and_up %}
+    <ol class="breadcrumbs">
+        <li><a href="{% url 'admin:index' %}">Home</a></li>
+        <li><a href="{% rq_url 'home' %}">Django RQ</a></li>
+        <li><a href="{% rq_url 'cron_scheduler_detail' connection_index scheduler.name %}">{{ scheduler.name }}</a></li>
+        <li aria-current="page">{{ cron_job.name }}</li>
+    </ol>
+    {% else %}
     <div class="breadcrumbs">
         <a href="{% url 'admin:index' %}">Home</a> &rsaquo;
         <a href="{% rq_url 'home' %}">Django RQ</a> &rsaquo;
         <a href="{% rq_url 'cron_scheduler_detail' connection_index scheduler.name %}">{{ scheduler.name }}</a> &rsaquo;
         <span>{{ cron_job.name }}</span>
     </div>
+    {% endif %}
 {% endblock %}
 
 {% block content_title %}{% endblock %}

@@ -5,6 +5,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.version import get_complete_version
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 from rq import requeue_job
@@ -44,7 +45,11 @@ def rq_viewname(request: HttpRequest, viewname: str) -> str:
 
 
 def each_context(request: HttpRequest) -> dict[str, Any]:
+    # Toggle breadcrumb display for Django 6.1+
+    version = get_complete_version()
+    numeric_version = version[0] * 10 + version[1]
     return {
+        'django_version_61_and_up': numeric_version >= 61,
         **admin.site.each_context(request),
     }
 
